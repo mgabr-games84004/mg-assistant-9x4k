@@ -55,60 +55,71 @@ button.send{width:48px;border:0;border-radius:14px;background:linear-gradient(13
 <script>
 const OWNER_WA="966543770552";
 const S=[
- {id:"gov",n:"الخدمات الحكومية الإلكترونية",k:["حكوم","ابشر","أبشر","مقيم","قوي","قيوي","منصه","منصة","تاشير","تأشير","تأشيره","خدمات الكترونيه","خدمات إلكترونية","نجز","ناجز","رخصه","رخصة","تجديد","اقامه","إقامة","تحويل"],d:"إنجاز معاملاتك على المنصات الحكومية أونلاين.",ask:"إيه المعاملة أو المنصة اللي محتاج تنجزها؟ (مثلاً: أبشر، قوى، مقيم…)"},
- {id:"poa",n:"وكالات ناجز",k:["وكاله","وكالة","وكالات","وكيل","توكيل","موكل"],d:"إصدار الوكالات على ناجز.",ask:"نوع الوكالة إيه، وكام طرف فيها (موكِّل ووكيل)؟"},
- {id:"loan",n:"قروض بنك التنمية الاجتماعية",k:["قرض","قروض","بنك","تنميه","تنمية","زواج","اسره","أسرة","اسرة","عمل حر","تمويل"],d:"تقديم طلبات قرض الزواج وقرض الأسرة وقرض العمل الحر.",ask:"أي قرض محتاج: زواج، أسرة، ولا عمل حر؟"},
- {id:"cv",n:"السيرة الذاتية (CV)",k:["cv","سيره","سيرة","سيرة ذاتية","سي في","وظيفه","وظيفة"],d:"تصميم سيرة ذاتية احترافية.",ask:"المجال أو الوظيفة اللي بتقدم عليها إيه؟ وهل عندك CV قديم؟"},
- {id:"ppt",n:"العروض التقديمية (PowerPoint)",k:["بوربوينت","باوربوينت","عرض تقديمي","عروض","سلايد","برزنتيشن","presentation","ppt","powerpoint"],d:"تصميم عروض تقديمية للطلاب والشركات.",ask:"موضوع العرض إيه، وتقريباً كام سلايد؟"},
- {id:"research",n:"الأبحاث والخطابات",k:["بحث","ابحاث","أبحاث","خطاب","خطابات","تقرير","مشروع","واجب","طالب","طلاب","جامعه","جامعة","مدرسه","مدرسة","رساله","رسالة"],d:"أبحاث وتقارير وخطابات للطلاب.",ask:"عنوان البحث أو نوع الخطاب إيه؟ والمرحلة الدراسية؟"},
- {id:"fmt",n:"تنسيق وتجهيز المستندات",k:["تنسيق","مستند","مستندات","ورد","word","pdf","طباعه","طباعة","تجهيز","ملف","تحويل ملف"],d:"تنسيق وتجهيز المستندات والملفات.",ask:"إيه نوع المستند، وإيه المطلوب فيه بالظبط؟"},
- {id:"design",n:"التصميم",k:["تصميم","لوجو","شعار","بوستر","بروشور","اعلان","إعلان","بانر","فلاير","هويه","هوية","كارت"],d:"تصميم شعارات وبوسترات وبروشورات.",ask:"إيه المطلوب تصميمه؟ ولو في اسم نشاط أو ألوان قولهالي."},
- {id:"maps",n:"إضافة نشاطك على خرائط جوجل",k:["خرائط","جوجل ماب","google maps","ماب","موقع النشاط","اضافه محل","إضافة"],d:"إضافة نشاطك التجاري على خرائط جوجل.",ask:"اسم النشاط إيه، ونوعه، وفي أي مدينة؟"},
- {id:"ad",n:"فيديو إعلاني للمحلات والكافيهات",k:["فيديو اعلاني","فيديو إعلاني","اعلان فيديو","إعلان فيديو","كافيه","كافيهات","محل","مطعم","فيديو"],d:"فيديو إعلاني احترافي لمحلك أو كافيهك، مدته لا تزيد عن دقيقة. السعر 300 ريال.",ask:"اسم المحل ونوعه إيه؟ وإيه اللي عايز تبرزه في الإعلان؟"},
- {id:"film",n:"فيديوهات ومشاهد كوميدية بالذكاء الاصطناعي",k:["كوميدي","كوميديا","فيلم","افلام","أفلام","ذكاء","ai","كرتون","مشهد"],d:"فيديوهات وأفلام قصيرة كوميدية بالذكاء الاصطناعي.",ask:"إيه فكرة الفيديو؟ ولأي مناسبة؟"}
+ {id:"gov",n:"الخدمات الحكومية الإلكترونية",k:["حكوم","ابشر","أبشر","مقيم","قوي","قيوي","منصه","منصة","تاشير","تأشير","تأشيره","خدمات الكترونيه","خدمات إلكترونية","نجز","ناجز","رخصه","رخصة","تجديد","اقامه","إقامة","تحويل","جواز","باسبورت","حجز موعد","سجل تجاري","منشاه","منشأة","تأمينات","تامينات","عماله","عمالة","خروج وعوده","خروج وعودة","تأشيرة","فيزا","نقل كفاله","نقل كفالة","سداد","مخالفه","مخالفة","فاتوره","فاتورة","بلاغ"],d:"إنجاز معاملاتك على المنصات الحكومية أونلاين.",ask:"إيه المعاملة أو المنصة اللي محتاج تنجزها؟ (مثلاً: أبشر، قوى، مقيم…)"},
+ {id:"poa",n:"وكالات ناجز",k:["وكاله","وكالة","وكالات","وكيل","توكيل","موكل","تفويض","وكالة شرعية","بيع","شراء سياره","شراء سيارة"],d:"إصدار الوكالات على ناجز.",ask:"نوع الوكالة إيه، وكام طرف فيها (موكِّل ووكيل)؟"},
+ {id:"loan",n:"قروض بنك التنمية الاجتماعية",k:["قرض","قروض","بنك","تنميه","تنمية","زواج","اسره","أسرة","اسرة","عمل حر","تمويل","سلفه","سلفة","دعم","مشروع صغير","جمعيه","جمعية","ضمان"],d:"تقديم طلبات قرض الزواج وقرض الأسرة وقرض العمل الحر.",ask:"أي قرض محتاج: زواج، أسرة، ولا عمل حر؟"},
+ {id:"cv",n:"السيرة الذاتية (CV)",k:["cv","سيره","سيرة","سيرة ذاتية","سي في","وظيفه","وظيفة","كي في","سي. في","التقديم على وظيفه","خطاب تقديم","بروفايل","لينكدان","linkedin"],d:"تصميم سيرة ذاتية احترافية.",ask:"المجال أو الوظيفة اللي بتقدم عليها إيه؟ وهل عندك CV قديم؟"},
+ {id:"ppt",n:"العروض التقديمية (PowerPoint)",k:["بوربوينت","باوربوينت","عرض تقديمي","عروض","سلايد","برزنتيشن","presentation","ppt","powerpoint","شرائح","تقديمي","بريزنتيشن","سلايدات"],d:"تصميم عروض تقديمية للطلاب والشركات.",ask:"موضوع العرض إيه، وتقريباً كام سلايد؟"},
+ {id:"research",n:"الأبحاث والخطابات",k:["بحث","ابحاث","أبحاث","خطاب","خطابات","تقرير","مشروع","واجب","طالب","طلاب","جامعه","جامعة","مدرسه","مدرسة","رساله","رسالة","ملخص","تلخيص","تكليف","اسايمنت","assignment","ماجستير","دكتوراه","رسالة علمية","ورقه بحثيه","ورقة بحثية","انشاء","إنشاء","اختبار","امتحان","ترجمه","ترجمة"],d:"أبحاث وتقارير وخطابات للطلاب.",ask:"عنوان البحث أو نوع الخطاب إيه؟ والمرحلة الدراسية؟"},
+ {id:"fmt",n:"تنسيق وتجهيز المستندات",k:["تنسيق","مستند","مستندات","ورد","word","pdf","طباعه","طباعة","تجهيز","ملف","تحويل ملف","تحويل","دمج","ضغط","تعديل ملف","تعديل pdf","سكان","مسح","اكسل","excel","جدول","تفريغ","كتابه","كتابة","طباعه","ترقيم"],d:"تنسيق وتجهيز المستندات والملفات.",ask:"إيه نوع المستند، وإيه المطلوب فيه بالظبط؟"},
+ {id:"design",n:"التصميم",k:["تصميم","لوجو","شعار","بوستر","بروشور","اعلان","إعلان","بانر","فلاير","هويه","هوية","كارت","صوره","صورة","تعديل صوره","تعديل صورة","فوتوشوب","دعوه","دعوة","منيو","قائمه طعام","لافته","لافتة","ستيكر","غلاف","كفر","سوشيال","بوست","انستجرام","تيك توك"],d:"تصميم شعارات وبوسترات وبروشورات.",ask:"إيه المطلوب تصميمه؟ ولو في اسم نشاط أو ألوان قولهالي."},
+ {id:"maps",n:"إضافة نشاطك على خرائط جوجل",k:["خرائط","جوجل ماب","google maps","ماب","موقع النشاط","اضافه محل","إضافة","خريطه","جوجل ماب","تسجيل المحل","ظهور المحل","موقعي على جوجل","علي جوجل","على جوجل"],d:"إضافة نشاطك التجاري على خرائط جوجل.",ask:"اسم النشاط إيه، ونوعه، وفي أي مدينة؟"},
+ {id:"ad",n:"فيديو إعلاني للمحلات والكافيهات",k:["فيديو اعلاني","فيديو إعلاني","اعلان فيديو","إعلان فيديو","كافيه","كافيهات","محل","مطعم","فيديو","اعلان محل","اعلان كافيه","دعايه","دعاية","تسويق","ترويج","ريلز","reels","مطعم","بقاله","بقالة","صيدليه","صيدلية","عياده","عيادة","مغسله","مغسلة"],d:"فيديو إعلاني احترافي لمحلك أو كافيهك، مدته لا تزيد عن دقيقة. السعر 300 ريال.",ask:"اسم المحل ونوعه إيه؟ وإيه اللي عايز تبرزه في الإعلان؟"},
+ {id:"film",n:"فيديوهات ومشاهد كوميدية بالذكاء الاصطناعي",k:["كوميدي","كوميديا","فيلم","افلام","أفلام","ذكاء","ai","كرتون","مشهد","مقطع","انيميشن","فيديو مضحك","نكته","نكتة","قصه","قصة","فيديو للعيد","فيديو عيد ميلاد","عيد ميلاد","تهنئه","تهنئة","خطوبه","خطوبة","زفاف","فرح"],d:"فيديوهات وأفلام قصيرة كوميدية بالذكاء الاصطناعي.",ask:"إيه فكرة الفيديو؟ ولأي مناسبة؟"}
 ];
 const chat=document.getElementById("chat"),inp=document.getElementById("t"),form=document.getElementById("f");
-let st={step:"idle",svc:null,name:"",detail:"",when:""};
+let st;function reset(){st={step:"idle",cur:null,items:[],name:"",when:""}}reset();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function add(txt,cls){const d=document.createElement("div");d.className="m "+cls;d.textContent=txt;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
-async function say(txt,delay=600){const t=document.createElement("div");t.className="m bot typing";t.innerHTML="<i></i><i></i><i></i>";chat.appendChild(t);chat.scrollTop=chat.scrollHeight;await sleep(delay+Math.min(txt.length*8,700));t.remove();add(txt,"bot")}
+async function say(txt,delay=500){const t=document.createElement("div");t.className="m bot typing";t.innerHTML="<i></i><i></i><i></i>";chat.appendChild(t);chat.scrollTop=chat.scrollHeight;await sleep(delay+Math.min(txt.length*7,600));t.remove();add(txt,"bot")}
 function chips(list){const w=document.createElement("div");w.className="chips";list.forEach(([l,fn])=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=l;b.onclick=()=>{w.remove();fn()};w.appendChild(b)});chat.appendChild(w);chat.scrollTop=chat.scrollHeight}
 function norm(s){return s.toLowerCase().replace(/[ًٌٍَُِّْ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي")}
 function match(txt){const n=norm(txt);let best=null,sc=0;for(const s of S){let c=0;for(const k of s.k){if(n.includes(norm(k)))c+=norm(k).length}if(c>sc){sc=c;best=s}}return best}
-function menu(){chips(S.map(s=>[s.n,()=>pick(s)]).concat([[" أسعار الخدمات",()=>faq("price")],["كلّم أ. محمد مباشرة",()=>direct()]]))}
-async function start(){await say("أهلاً بحضرتك في مساعد MG 👋\nأنا مساعد «MG للخدمات الإلكترونية والمكتبية»، الشغل كله أونلاين.",500);await say("اختار الخدمة اللي محتاجها، أو اكتبلي طلبك بكلامك وأنا أفهمك.");menu();st.step="idle"}
-async function pick(s){add(s.n,"me");st.svc=s;st.step="name";await say(s.d+"\n\nتمام. ممكن أعرف اسم حضرتك؟")}
+function menu(){chips(S.map(s=>[s.n,()=>pick(s,true)]).concat([["أسعار الخدمات",()=>faq("price")],["كلّم أ. محمد مباشرة",()=>direct()]]))}
+function more(){const n=st.items.length;chips([["أضيف حاجة تانية",()=>{add("أضيف حاجة تانية","me");say("اتفضل، اكتب استفسارك أو اختار خدمة تانية.").then(menu)}],["خلّص وجهز الطلب ("+n+")",()=>finish(true)]])}
+async function start(){await say("أهلاً بحضرتك في مساعد MG 👋\nأنا مساعد «MG للخدمات الإلكترونية والمكتبية»، الشغل كله أونلاين.",400);await say("اختار الخدمة اللي محتاجها، أو اكتب طلبك أو أي استفسار بكلامك. أي حاجة تكتبها هسجلها وتوصل لأ. محمد.");menu()}
+async function pick(s,fromChip){if(fromChip)add(s.n,"me");st.cur={type:"service",title:s.n,detail:""};st.step="detail";await say((fromChip?"":"فهمت إن حضرتك محتاج: «"+s.n+"». ")+s.d+"\n\n"+s.ask+"\n(لو مفيش تفاصيل دلوقتي اكتب «مفيش»)")}
 async function direct(){add("كلّم أ. محمد مباشرة","me");await say("أكيد. اضغط الزر وهتفتح محادثة واتساب مع أ. محمد جبر.");link("السلام عليكم أ. محمد، حابب أستفسر عن خدماتكم.","فتح واتساب مع أ. محمد")}
 function link(msg,label){const a=document.createElement("div");a.className="sum";a.innerHTML='<a class="wa" target="_blank" rel="noopener"></a>';const l=a.querySelector("a");l.href="https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(msg);l.textContent="🟢 "+label;chat.appendChild(a);chat.scrollTop=chat.scrollHeight}
 async function faq(k){
  if(k==="price"){add("أسعار الخدمات","me");await say("الفيديو الإعلاني للمحلات والكافيهات: 300 ريال، مدته لا تزيد عن دقيقة.\n\nباقي الخدمات السعر بيتحدد حسب الطلب. قولي إيه المطلوب وأ. محمد هيرد عليك بالسعر.")}
- else if(k==="services"){await say("خدماتنا:\n"+S.map(s=>"• "+s.n).join("\n"))}
- else if(k==="how"){await say("بسيطة: بتقولي إيه المطلوب وبياناتك، وأنا أجهزلك رسالة كاملة، بتضغط زر واتساب وتبعتها لأ. محمد بنفسك، وهو يتابع معاك لحد ما يخلص الشغل. كله أونلاين.")}
+ else if(k==="services"){await say("خدماتنا:\n"+S.map(s=>"• "+s.n).join("\n")+"\n\nولو طلبك مش في القايمة اكتبه وهوصله لأ. محمد.")}
+ else if(k==="how"){await say("بسيطة: بتقولي إيه المطلوب أو استفسارك، وأنا أجهزلك رسالة كاملة، بتضغط زر واتساب وتبعتها لأ. محمد بنفسك، وهو يتابع معاك لحد ما يخلص الشغل. كله أونلاين.")}
  else if(k==="where"){await say("الشغل كله أونلاين، مفيش مكتب تروحله. التواصل والتسليم على واتساب.")}
- menu()}
+ if(st.items.length)more();else menu()}
+async function inquiry(txt){st.items.push({type:"inq",title:"استفسار",detail:txt});await say("تمام، سجلت استفسارك وهوصله لأ. محمد.\nتحب تضيف حاجة تانية ولا نجهز الطلب؟");more()}
+async function finish(chip){if(chip)add("خلّص وجهز الطلب","me");if(!st.items.length){await say("لسه مفيش حاجة مسجلة. اكتب طلبك أو استفسارك.");menu();return}
+ if(!st.name){st.step="name";await say("ممكن أعرف اسم حضرتك؟");return}
+ if(!st.when){st.step="when";await say("وإمتى محتاج الشغل جاهز؟ (لو مفيش ميعاد محدد اكتب «مفيش»)");return}
+ st.step="done";summary()}
 function summary(){
- const s=st.svc;const msg="السلام عليكم أ. محمد، أنا "+st.name+".\nطلب جديد عن طريق مساعد MG:\n• الخدمة: "+s.n+"\n• التفاصيل: "+st.detail+"\n• الموعد المطلوب: "+st.when+"\nبرجاء التواصل معي لتأكيد السعر والتفاصيل.";
- const d=document.createElement("div");d.className="sum";
- d.innerHTML="<h3>طلبك جاهز ✨</h3><div></div>";
- const box=d.querySelector("div");
- [["الاسم",st.name],["الخدمة",s.n],["التفاصيل",st.detail],["الموعد",st.when]].forEach(([a,b])=>{const p=document.createElement("div");const bb=document.createElement("b");bb.textContent=a+": ";p.appendChild(bb);p.appendChild(document.createTextNode(b));box.appendChild(p)});
+ let msg="السلام عليكم أ. محمد، أنا "+st.name+".\nطلب جديد عن طريق مساعد MG:\n";
+ st.items.forEach((it,i)=>{msg+=(i+1)+". "+(it.type==="inq"?"استفسار: ":"الخدمة: ")+(it.type==="inq"?it.detail:it.title+(it.detail&&it.detail!=="مفيش"?" - "+it.detail:""))+"\n"});
+ msg+="الموعد المطلوب: "+st.when+"\nبرجاء التواصل معي لتأكيد السعر والتفاصيل.";
+ const d=document.createElement("div");d.className="sum";d.innerHTML="<h3>طلبك جاهز ✨</h3><div></div>";const box=d.querySelector("div");
+ const row=(a,b)=>{const p=document.createElement("div");const bb=document.createElement("b");bb.textContent=a+": ";p.appendChild(bb);p.appendChild(document.createTextNode(b));box.appendChild(p)};
+ row("الاسم",st.name);
+ st.items.forEach(it=>row(it.type==="inq"?"استفسار":"الخدمة",it.type==="inq"?it.detail:it.title+(it.detail&&it.detail!=="مفيش"?" - "+it.detail:"")));
+ row("الموعد",st.when);
  const a=document.createElement("a");a.className="wa";a.target="_blank";a.rel="noopener";a.href="https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(msg);a.textContent="🟢 ابعت الطلب لأ. محمد على واتساب";d.appendChild(a);
- const g=document.createElement("button");g.className="ghost";g.type="button";g.textContent="طلب جديد";g.onclick=()=>{st={step:"idle",svc:null,name:"",detail:"",when:""};menu()};d.appendChild(g);
+ const g=document.createElement("button");g.className="ghost";g.type="button";g.textContent="طلب جديد";g.onclick=()=>{reset();menu()};d.appendChild(g);
  chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
 async function handle(txt){
  const n=norm(txt);
- if(st.step==="name"){st.name=txt.slice(0,60);st.step="detail";await say("أهلاً يا "+st.name+" 🌟\n"+st.svc.ask);return}
- if(st.step==="detail"){st.detail=txt.slice(0,400);st.step="when";await say("ممتاز. وإمتى محتاج الشغل جاهز؟ (لو مستعجل قولي، ولو مفيش ميعاد محدد اكتب «مفيش»)");return}
- if(st.step==="when"){st.when=txt.slice(0,80);st.step="done";await say("تمام يا "+st.name+". جهزتلك طلبك كامل. السعر والتفاصيل النهائية بتتأكد مع أ. محمد.");summary();return}
- if(/^(سلام|السلام|مرحبا|اهلا|هلا|هاي|صباح|مساء|hi|hello)/.test(n)){await say("وعليكم السلام ورحمة الله 🌹 اتفضل، أخدمك في إيه؟");menu();return}
- if(/(سعر|اسعار|بكام|بكم|تكلف|كام ريال|تكلفه)/.test(n)){const s=match(txt);if(s&&s.id==="ad"){await say("الفيديو الإعلاني: 300 ريال، مدته لا تزيد عن دقيقة.");chips([["اطلب الفيديو الإعلاني",()=>pick(s)]]);return}if(s){await say("«"+s.n+"»: السعر بيتحدد حسب الطلب. لو تحب أجهزلك الطلب وأ. محمد يرد عليك بالسعر.");chips([["أيوه، جهز الطلب",()=>pick(s)]]);return}faq("price");return}
- if(/(مكتب|فين|عنوان|موقع|مكان)/.test(n)&&!match(txt)){faq("where");return}
- if(/(ازاي|كيف|طريقه|خطوات)/.test(n)&&!match(txt)){faq("how");return}
- if(/(خدمات|بتعملوا|بتقدموا|عندكم|ايه اللي)/.test(n)&&!match(txt)){faq("services");return}
- if(/(شكرا|تسلم|جزاك|ممتاز)/.test(n)){await say("العفو، تحت أمرك في أي وقت 🌹");return}
+ if(st.step==="detail"){st.cur.detail=txt.slice(0,500);st.items.push(st.cur);st.cur=null;st.step="idle";await say("تمام، سجلتها ✅\nتحب تضيف خدمة أو استفسار تاني، ولا نجهز الطلب؟");more();return}
+ if(st.step==="name"){st.name=txt.slice(0,60);await say("أهلاً يا "+st.name+" 🌟");await finish();return}
+ if(st.step==="when"){st.when=txt.slice(0,80);await finish();return}
+ if(st.step==="done"){st.items.push({type:"inq",title:"استفسار",detail:txt.slice(0,500)});await say("سجلت إضافتك. ده الطلب بعد التحديث:");summary();return}
+ if(/^(سلام|السلام|مرحبا|اهلا|هلا|هاي|صباح|مساء|hi|hello|ازيك|اهلين)/.test(n)&&n.length<25){await say("وعليكم السلام ورحمة الله 🌹 اتفضل، أخدمك في إيه؟");menu();return}
+ if(/^(شكرا|تسلم|جزاك|ممتاز|تمام|ok|اوكي)/.test(n)&&n.length<25){await say("العفو، تحت أمرك في أي وقت 🌹");if(st.items.length)more();return}
+ if(st.items.length&&/^(خلص|خلاص|كفايه|كفايا|جهز|جهزلي|ابعت|ابعته|يلا|ده كل|دي كل|بس كده|كده تمام)/.test(n)&&n.length<30){await finish(false);return}
  const s=match(txt);
- if(s){st.svc=s;st.step="name";await say("فهمت إن حضرتك محتاج: «"+s.n+"». "+s.d+"\n\nممكن أعرف اسم حضرتك؟");chips([["لا، خدمة تانية",()=>{st.step="idle";menu()}]]);return}
- await say("معلش مفهمتش قصدك بالظبط. اختار من الخدمات دي، أو كلّم أ. محمد مباشرة وهو يساعدك.");menu()}
+ if(/(سعر|اسعار|بكام|بكم|تكلف|كام ريال|تكلفه|ثمن)/.test(n)){if(s&&s.id==="ad"){st.items.push({type:"inq",title:"استفسار",detail:txt.slice(0,500)});await say("الفيديو الإعلاني: 300 ريال، مدته لا تزيد عن دقيقة.");chips([["اطلب الفيديو الإعلاني",()=>pick(s,true)],["خلّص وجهز الطلب",()=>finish(true)]]);return}await say("السعر بيتحدد حسب الطلب، وأ. محمد هيرد عليك به. سجلت سؤالك ضمن الطلب.");st.items.push({type:"inq",title:"استفسار",detail:txt.slice(0,500)});more();return}
+ if(!s&&/(مكتب|فين مكان|عنوان|مكانكم)/.test(n)){faq("where");return}
+ if(!s&&/^(ازاي|كيف|طريقه)/.test(n)&&n.length<30){faq("how");return}
+ if(!s&&/(ايه خدماتكم|خدماتكم|بتعملوا ايه|بتقدموا|عندكم ايه)/.test(n)){faq("services");return}
+ if(s&&n.split(/\s+/).length<=7){await pick(s,false);return}
+ await inquiry(txt.slice(0,500))}
 let busy=false;
 form.addEventListener("submit",async e=>{e.preventDefault();const v=inp.value.trim();if(!v||busy)return;inp.value="";document.querySelectorAll(".chips").forEach(c=>c.remove());add(v,"me");busy=true;try{await handle(v)}finally{busy=false}inp.focus()});
 start();
