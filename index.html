@@ -48,7 +48,7 @@ button.send{width:48px;border:0;border-radius:14px;background:linear-gradient(13
 <header>
   <div class="logo">MG</div>
   <div class="hd"><h1>مساعد MG</h1><p><span class="dot"></span>للخدمات الإلكترونية والمكتبية · أونلاين بالكامل</p></div>
-</header>
+<button id="svc" type="button" style="margin-inline-start:auto;background:transparent;border:1px solid #c9a24b;color:#e6c46a;border-radius:20px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer">☰ الخدمات</button></header>
 <div id="chat" aria-live="polite"></div>
 <div class="foot">الطلب بيوصل لأ. محمد جبر على واتساب · لا يتم إرسال أي شيء إلا بضغطتك</div>
 <form id="f" autocomplete="off"><input id="t" placeholder="اكتب رسالتك هنا..." enterkeyhint="send"><button class="send" aria-label="إرسال">&#10148;</button></form>
@@ -90,8 +90,9 @@ async function say(txt,delay=500){const t=document.createElement("div");t.classN
 function chips(list){const w=document.createElement("div");w.className="chips";list.forEach(([l,fn])=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=l;b.onclick=()=>{w.remove();fn()};w.appendChild(b)});chat.appendChild(w);chat.scrollTop=chat.scrollHeight}
 function norm(s){return s.toLowerCase().replace(/[ًٌٍَُِّْ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي")}
 function match(txt){const n=norm(txt);let best=null,sc=0;for(const s of S){let c=0;for(const k of s.k){if(n.includes(norm(k)))c+=norm(k).length}if(c>sc){sc=c;best=s}}return best}
-let RC=0,LASTM=-99;function menu(){if(LASTM>=0&&RC-LASTM<6)return;LASTM=RC;chips(S.map(s=>[s.n,()=>pick(s,true)]).concat([["أسعار الخدمات",()=>faq("price")],["كلّم أ. محمد مباشرة",()=>direct()]]))}
+let RC=0,LASTM=-99;function menu(force){if(!force&&LASTM>=0&&RC-LASTM<6)return;LASTM=RC;chips(S.map(s=>[s.n,()=>pick(s,true)]).concat([["أسعار الخدمات",()=>faq("price")],["كلّم أ. محمد مباشرة",()=>direct()]]))}
 function more(){const n=st.items.length;chips([["أضيف حاجة تانية",()=>{add("أضيف حاجة تانية","me");say("اتفضل، اكتب استفسارك أو اختار خدمة تانية.").then(menu)}],["خلّص وجهز الطلب ("+n+")",()=>finish(true)]])}
+document.getElementById("svc").onclick=async()=>{add("الخدمات","me");await say("اتفضل، اختار الخدمة اللي تحتاجها 👇",300);menu(true)};
 async function start(){await say("أهلاً بحضرتك 👋 أنا هارون، المساعد الذكي لـ«MG للخدمات الإلكترونية والمكتبية»، الشغل كله أونلاين.",400);await say("اختار الخدمة اللي محتاجها، أو اكتب طلبك أو أي استفسار بكلامك. أي حاجة تكتبها هسجلها وتوصل لأ. محمد.");menu()}
 async function pick(s,fromChip){if(fromChip)add(s.n,"me");st.cur={type:"service",id:s.id,title:s.n,detail:""};st.last=s;st.step="detail";await say((fromChip?"":"فهمت إن حضرتك محتاج: «"+s.n+"». ")+s.d+"\n\n"+s.ask+"\n(لو مفيش تفاصيل دلوقتي اكتب «مفيش»)")}
 async function direct(){add("كلّم أ. محمد مباشرة","me");await say("أكيد. اضغط الزر وهتفتح محادثة واتساب مع أ. محمد جبر.");link("السلام عليكم أ. محمد، حابب أستفسر عن خدماتكم.","فتح واتساب مع أ. محمد")}
