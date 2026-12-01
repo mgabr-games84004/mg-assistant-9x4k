@@ -161,7 +161,7 @@ function smalltalk(txt){const n=norm(txt).replace(/[^\u0600-\u06FFa-z0-9 ]/g," "
 async function chat0(txt){if(match(txt)||DOCRE.test(norm(txt))||(txt.length>22&&/(ايه|كام|ازاي|امتي|هل|عايز|عاوز|محتاج)/.test(norm(txt))&&!/(ايه اللي|ايه الاخبار|عامل ايه|عاملين ايه)/.test(norm(txt))))return false;const r=smalltalk(txt);if(!r)return false;await say(r,500);if(/^(وعليكم|أهلاً|صباح|مساء)/.test(r)||/اكتب سؤالك/.test(r)||/اللي أقدر/.test(r)||/في إيه|تحب/.test(r)){await say(VAL+"\n\nتفضل اختار من تحت أو اكتب سؤالك.");}menu();return true}
  async function handle(txt){
  const n=norm(txt);detect(txt);
- if(/^(استفسار|عندي استفسار|عندي سؤال|سؤال|اسال|ممكن اسال|عايز اسال|عاوز اسال|ابغي اسال|ابي اسال|استفسر)\s*[؟?]?$/.test(n)){await say("تفضل اسأل وأنا أجاوبك 🌹");return}
+ if(/^(استفسار|عندي استفسار|عندي سؤال|سؤال|اسال|ممكن اسال|عايز اسال|عاوز اسال|ابغي اسال|ابي اسال|استفسر)\s*[؟?]?$/.test(n)){await say("اتفضل استفسارك 🌹 وأنا أجاوبك فوراً");return}
  if((st.step==='idle'||st.step==='done'||st.step==='detail')&&/^[^\d]*$/.test(txt)&&!(st.step==='detail'&&txt.length>25)){if(await chat0(txt))return}
  const lt=loanType(n);if(lt)st.loanType=lt;
  const strictDoc=DOCRE.test(n);
