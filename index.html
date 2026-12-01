@@ -107,10 +107,10 @@ async function handle(txt){
  if(/(خدمات|بتعملوا|بتقدموا|عندكم|ايه اللي)/.test(n)&&!match(txt)){faq("services");return}
  if(/(شكرا|تسلم|جزاك|ممتاز)/.test(n)){await say("العفو، تحت أمرك في أي وقت 🌹");return}
  const s=match(txt);
- if(s){await say("فهمت إن حضرتك محتاج: «"+s.n+"».");chips([["أيوه، جهز الطلب",()=>pick(s)],["لا، خدمة تانية",()=>menu()]]);return}
+ if(s){st.svc=s;st.step="name";await say("فهمت إن حضرتك محتاج: «"+s.n+"». "+s.d+"\n\nممكن أعرف اسم حضرتك؟");chips([["لا، خدمة تانية",()=>{st.step="idle";menu()}]]);return}
  await say("معلش مفهمتش قصدك بالظبط. اختار من الخدمات دي، أو كلّم أ. محمد مباشرة وهو يساعدك.");menu()}
 let busy=false;
-form.addEventListener("submit",async e=>{e.preventDefault();const v=inp.value.trim();if(!v||busy)return;inp.value="";add(v,"me");busy=true;try{await handle(v)}finally{busy=false}inp.focus()});
+form.addEventListener("submit",async e=>{e.preventDefault();const v=inp.value.trim();if(!v||busy)return;inp.value="";document.querySelectorAll(".chips").forEach(c=>c.remove());add(v,"me");busy=true;try{await handle(v)}finally{busy=false}inp.focus()});
 start();
 </script>
 </body>
